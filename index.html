@@ -333,42 +333,77 @@
         </div>
 
 
+        
+<section id="contact">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">LET'S WORK TOGETHER</span>
+            <h2>Start a Conversation With Us</h2>
+            <p>
+                Tell us about your maritime, logistics or operational
+                requirements. Our team will be glad to discuss
+                how Eljuba Heights can support your business.
+            </p>
+        </div>
+
         <form id="contact-form">
 
-            <label for="name">Full Name</label>
-            <input type="text" id="name" required>
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your full name" required>
 
-            <label for="company">Company</label>
-            <input type="text" id="company">
+            <label for="company">Company / Organisation</label>
+            <input type="text" id="company" name="company"
+                   placeholder="Enter your company name">
 
-            <label for="email">Business Email</label>
-            <input type="email" id="email" required>
+            <label for="email">Business Email *</label>
+            <input type="email" id="email" name="email"
+                   placeholder="name@company.com" required>
 
-            <label for="service">Service Required</label>
+            <label for="phone">Phone / WhatsApp Number *</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="+234..." required>
 
-            <select id="service" required>
+            <label for="service">Service Required *</label>
+            <select id="service" name="service" required>
                 <option value="">Select a service</option>
                 <option>Port & Terminal Consultancy</option>
-                <option>Maritime & Logistics</option>
-                <option>Operational Performance</option>
-                <option>Leadership Development</option>
+                <option>Maritime & Logistics Solutions</option>
+                <option>Operational Performance Improvement</option>
+                <option>Leadership & Capability Development</option>
                 <option>Other Enquiry</option>
             </select>
 
-            <label for="message">Your Message</label>
-            <textarea id="message" rows="5" required></textarea>
+            <label for="preferred-contact">Preferred Contact Method</label>
+            <select id="preferred-contact" name="preferred-contact">
+                <option value="Email">Email</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Phone Call">Phone Call</option>
+            </select>
+
+            <label for="message">Tell Us About Your Requirements *</label>
+            <textarea id="message" name="message" rows="6"
+                placeholder="Describe your project, operational challenge or business requirements..."
+                required></textarea>
 
             <button type="submit" class="btn btn-gold">
-                Submit Enquiry ↗
+                Submit Business Enquiry ↗
             </button>
 
-            <p id="form-message" class="form-message"></p>
+            <p id="form-message" class="form-message"
+               aria-live="polite"></p>
+
+            <p class="form-note">
+                Your enquiry will be prepared for submission
+                through your preferred contact channel.
+            </p>
 
         </form>
 
     </div>
-
 </section>
+
 
 
 <!-- FOOTER -->
