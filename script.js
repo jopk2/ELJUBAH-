@@ -60,58 +60,75 @@ if (contactForm) {
         const subject = "New Business Enquiry - Eljuba Heights Ltd";
 
         const body =
-`ELJUBA HEIGHTS LTD - BUSINESS ENQUIRY
 
-Full Name: ${name}
-Company: ${company}
-Business Email: ${email}
-Phone / WhatsApp: ${phone}
+// ======================================
+// BUSINESS ENQUIRY - FORMSPREE
+// ======================================
 
-Service Required: ${service}
-Preferred Contact: ${preferredContact}
+const contactForm = document.getElementById("contact-form");
+const formMessage = document.getElementById("form-message");
 
-Enquiry Details:
-${message}
+if (contactForm) {
 
---------------------------------
-Submitted through Eljuba Heights Website`;
+    contactForm.addEventListener("submit", async function(event) {
 
-        const encodedSubject = encodeURIComponent(subject);
-        const encodedBody = encodeURIComponent(body);
+        event.preventDefault();
 
-        // Route according to preferred contact method
-        if (preferredContact === "WhatsApp") {
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"]'
+        );
 
-            const whatsappURL =
-                "https://wa.me/2348032637205?text=" +
-                encodeURIComponent(body);
+        formMessage.textContent = "Sending your enquiry...";
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        try {
+
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+
+                formMessage.textContent =
+                    "Thank you! Your enquiry has been submitted successfully. Eljuba Heights will follow up with you.";
+
+                formMessage.style.color = "green";
+
+                contactForm.reset();
+
+            } else {
+
+                const result = await response.json();
+
+                throw new Error(
+                    result.errors
+                        ? result.errors.map(error => error.message).join(", ")
+                        : "Unable to submit your enquiry."
+                );
+            }
+
+        } catch (error) {
 
             formMessage.textContent =
-                "Opening WhatsApp with your enquiry. Please review and press Send.";
+                "Sorry, your enquiry could not be submitted. Please try again or contact us on WhatsApp.";
 
-            window.open(whatsappURL, "_blank", "noopener,noreferrer");
+            formMessage.style.color = "red";
 
-        } else if (preferredContact === "Phone Call") {
+            console.error("Form submission error:", error);
 
-            const phoneURL = "tel:+2348032637205";
+        } finally {
 
-            formMessage.textContent =
-                "Your phone application will open. Please contact Eljuba Heights and refer to your enquiry.";
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Business Enquiry ↗";
 
-            window.location.href = phoneURL;
-
-        } else {
-
-            const emailURL =
-                "mailto:info@eljubaheights.com" +
-                "?subject=" + encodedSubject +
-                "&body=" + encodedBody;
-
-            formMessage.textContent =
-                "Your email application should open with your enquiry. Please review and press Send.";
-
-            window.location.href = emailURL;
         }
 
     });
+
 }
